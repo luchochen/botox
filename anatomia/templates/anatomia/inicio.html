@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Atlas Anatómico Estético</title>
+    <link rel="stylesheet" href="{% static 'anatomia/css/inicio.css' %}">
+</head>
+<body>
+
+    <div class="page-shell">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <img src="{% static 'anatomia/img/logo.png' %}" alt="Atlas Anatómico Estético">
+                </div>
+
+                <div class="brand-text">
+                    <h1>Atlas Anatómico Estético</h1>
+                    <p>Plataforma visual para medicina estética y odontología</p>
+                </div>
+            </div>
+
+            <nav class="top-actions">
+                <a href="/" class="nav-btn active">Inicio</a>
+                <a href="/estudio/" class="nav-btn">Plataforma</a>
+                <a href="/quiz/" class="nav-btn">Evaluación</a>
+                <a href="/login/" class="nav-btn nav-btn-accent">Acceso</a>
+            </nav>
+        </header>
+
+        <section class="feature-strip">
+            <article class="feature-card">
+                <div class="feature-icon-wrap">◎</div>
+                <div class="feature-copy">
+                    <h3>Anatomía Facial</h3>
+                    <p>Interactiva</p>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon-wrap">✦</div>
+                <div class="feature-copy">
+                    <h3>Tratamientos</h3>
+                    <p>Estéticos</p>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon-wrap">⌘</div>
+                <div class="feature-copy">
+                    <h3>Formación</h3>
+                    <p>Profesional</p>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon-wrap">▣</div>
+                <div class="feature-copy">
+                    <h3>Contenido</h3>
+                    <p>3D + 2D</p>
+                </div>
+            </article>
+        </section>
+
+        <main class="hero-shell">
+            <section class="hero-card">
+                <div class="hero-copy">
+                    <div class="hero-top-pill">
+                        <span>◌</span>
+                        <span>Medicina Estética</span>
+                        <b>•</b>
+                        <span>Odontología</span>
+                        <b>•</b>
+                        <span>Educación</span>
+                    </div>
+
+                    <h2>
+                        La Armonización Orofacial
+                        <br>
+                        Realza la <span>Belleza Natural</span>
+                    </h2>
+
+                    <p class="hero-text">
+                        Explorá la anatomía, tratamientos y técnicas con un enfoque profesional,
+                        visual y personalizado para cursos, práctica clínica y demostración avanzada.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="/estudio/" class="cta-btn primary">
+                            Entrar a la Plataforma
+                            <span class="cta-arrow">→</span>
+                        </a>
+
+                        <a href="/estudio/" class="cta-btn secondary">
+                            Ver Zonas Anatómicas
+                        </a>
+                    </div>
+
+                    <div class="hero-benefits">
+                        <div class="benefit-pill">✓ Contenido 3D</div>
+                        <div class="benefit-pill">✓ Guías Visuales</div>
+                        <div class="benefit-pill">✓ Certificación</div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-glow"></div>
+
+                    <div class="hero-image-wrap">
+                        <img src="{% static 'anatomia/img/portada.jpg' %}" alt="Armonización facial">
+
+                        <div class="face-orbit orbit-one"></div>
+                        <div class="face-orbit orbit-two"></div>
+                        <div class="face-dots dot-1"></div>
+                        <div class="face-dots dot-2"></div>
+                        <div class="face-dots dot-3"></div>
+                        <div class="face-dots dot-4"></div>
+                        <div class="face-dots dot-5"></div>
+
+                        <div class="hero-label hero-label-top">Pómulos</div>
+                        <div class="hero-label hero-label-mid">Labios</div>
+                        <div class="hero-label hero-label-bottom">Mentón</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-panel">
+                <article class="stat-box">
+                    <div class="stat-icon">◉</div>
+                    <div class="stat-copy">
+                        <strong>+12,500</strong>
+                        <span>Estudiantes</span>
+                    </div>
+                </article>
+
+                <article class="stat-box">
+                    <div class="stat-icon">✦</div>
+                    <div class="stat-copy">
+                        <strong>25+</strong>
+                        <span>Tratamientos</span>
+                    </div>
+                </article>
+
+                <article class="stat-box">
+                    <div class="stat-icon">◎</div>
+                    <div class="stat-copy">
+                        <strong>7</strong>
+                        <span>Zonas Faciales</span>
+                    </div>
+                </article>
+
+                <article class="stat-box">
+                    <div class="stat-icon">▣</div>
+                    <div class="stat-copy">
+                        <strong>100%</strong>
+                        <span>Interactivo</span>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>

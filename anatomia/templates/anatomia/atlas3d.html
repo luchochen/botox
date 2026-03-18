@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas 3D | Atlas Anatómico Estético</title>
+    <link rel="stylesheet" href="{% static 'anatomia/css/atlas3d.css' %}">
+</head>
+<body>
+
+<div class="atlas-page">
+
+    <header class="atlas-topbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="{% static 'anatomia/img/logo.png' %}" alt="Atlas Anatómico Estético">
+            </div>
+
+            <div class="brand-text">
+                <h1>Atlas Anatómico Estético</h1>
+                <p>Exploración 3D facial</p>
+            </div>
+        </div>
+
+        <nav class="top-actions">
+            <a href="/" class="nav-btn">Inicio</a>
+            <a href="/estudio/" class="nav-btn">Plataforma</a>
+            <a href="/atlas3d/" class="nav-btn active">Atlas 3D</a>
+            <a href="/quiz/" class="nav-btn">Evaluación</a>
+            <a href="/login/" class="nav-btn nav-btn-accent">Acceso</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="eyebrow">Modelo 3D • Rotación • Zoom • Exploración visual</span>
+        <h2>Atlas 3D facial</h2>
+        <p>
+            Explorá un modelo tridimensional del rostro con navegación libre,
+            rotación y zoom, manteniendo la estética visual de la plataforma
+            médica y una experiencia profesional de presentación.
+        </p>
+    </section>
+
+    <section class="atlas-layout">
+        <div class="viewer-card">
+            <div class="viewer-topbar">
+                <span class="viewer-badge">Modelo activo</span>
+                <span class="viewer-status">Sketchfab integrado</span>
+            </div>
+
+            <div class="viewer-frame-wrap">
+                <iframe
+                    title="Rose - modelo 3D facial"
+                    class="viewer-frame"
+                    frameborder="0"
+                    allowfullscreen
+                    mozallowfullscreen="true"
+                    webkitallowfullscreen="true"
+                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                    xr-spatial-tracking
+                    execution-while-out-of-viewport
+                    execution-while-not-rendered
+                    web-share
+                    src="https://sketchfab.com/models/b4783a78937c4dcdbe095296c9259815/embed?autostart=1&ui_theme=dark&dnt=1">
+                </iframe>
+            </div>
+        </div>
+
+        <aside class="info-card">
+            <span class="info-kicker">Vista 3D</span>
+            <h3>Exploración anatómica inmersiva</h3>
+
+            <p>
+                Esta sección permite presentar al cliente o al estudiante una
+                experiencia de observación tridimensional del rostro, ideal para
+                futuras capas de información anatómica, puntos de aplicación,
+                zonas clínicas y navegación guiada.
+            </p>
+
+            <div class="info-points">
+                <div class="info-point">
+                    <strong>Rotación libre</strong>
+                    <span>Visualización del rostro desde distintos ángulos clínicos.</span>
+                </div>
+
+                <div class="info-point">
+                    <strong>Zoom detallado</strong>
+                    <span>Acercamiento para estudiar estructuras y regiones faciales.</span>
+                </div>
+
+                <div class="info-point">
+                    <strong>Base para capas futuras</strong>
+                    <span>Preparado para sumar referencias anatómicas y zonas interactivas.</span>
+                </div>
+            </div>
+
+            <div class="mini-grid">
+                <div class="mini-card">
+                    <span class="mini-label">Uso ideal</span>
+                    <strong>Demo premium</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span class="mini-label">Próximo paso</span>
+                    <strong>Hotspots 3D</strong>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <a href="/estudio/" class="primary-btn">Volver a plataforma</a>
+                <a href="/quiz/" class="secondary-btn">Ir a evaluación</a>
+            </div>
+        </aside>
+    </section>
+
+    <section class="next-section">
+        <div class="next-card">
+            <div class="next-content">
+                <span class="section-kicker">Evolución de la demo</span>
+                <h2>Preparado para sumar capas anatómicas</h2>
+                <p>
+                    Sobre esta base se puede avanzar luego con puntos anatómicos,
+                    nombres de regiones faciales, zonas de tratamiento o botones
+                    clínicos sincronizados con panel lateral.
+                </p>
+
+                <div class="next-tags">
+                    <span>Labios</span>
+                    <span>Pómulos</span>
+                    <span>Nariz</span>
+                    <span>Mentón</span>
+                    <span>Mandíbula</span>
+                    <span>Frente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

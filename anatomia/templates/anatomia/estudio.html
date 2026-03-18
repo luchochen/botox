@@ -1,0 +1,520 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploración facial</title>
+    <link rel="stylesheet" href="{% static 'anatomia/css/estudio.css' %}">
+</head>
+<body>
+
+<div class="study-page">
+
+    <header class="study-topbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="{% static 'anatomia/img/logo.png' %}" alt="Atlas Anatómico Estético">
+            </div>
+
+            <div class="brand-text">
+                <h1>Atlas Anatómico Estético</h1>
+                <p>Exploración facial interactiva</p>
+            </div>
+        </div>
+
+        <nav class="top-actions">
+            <a href="/" class="nav-btn">Inicio</a>
+            <a href="/estudio/" class="nav-btn active">Plataforma</a>
+            <a href="/atlas3d/" class="nav-btn">Atlas 3D</a>
+            <a href="/quiz/" class="nav-btn">Evaluación</a>
+            <a href="/login/" class="nav-btn nav-btn-accent">Acceso</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="eyebrow">Anatomía facial • Tratamientos • Zonas clínicas</span>
+        <h2>Exploración facial interactiva</h2>
+        <p>
+            Seleccioná una zona del rostro para visualizar información anatómica,
+            objetivos estéticos y tratamientos frecuentes.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/atlas3d/" class="hero-btn hero-btn-primary">Abrir Atlas 3D</a>
+            <a href="/quiz/" class="hero-btn hero-btn-secondary">Ir a evaluación</a>
+        </div>
+
+        <div class="zone-tabs">
+            <button class="zone-tab active" data-zone="labios">Labios</button>
+            <button class="zone-tab" data-zone="pomulos">Pómulos</button>
+            <button class="zone-tab" data-zone="nariz">Nariz</button>
+            <button class="zone-tab" data-zone="menton">Mentón</button>
+            <button class="zone-tab" data-zone="mandibula">Mandíbula</button>
+            <button class="zone-tab" data-zone="ojeras">Ojeras</button>
+            <button class="zone-tab" data-zone="frente">Frente</button>
+        </div>
+    </section>
+
+    <section class="main-grid">
+
+        <div class="viewer-card">
+            <div class="face-wrap">
+
+                <div class="zone-overlay zo-frente"></div>
+                <div class="zone-overlay zo-ojeras"></div>
+                <div class="zone-overlay zo-pomulos"></div>
+                <div class="zone-overlay zo-nariz"></div>
+                <div class="zone-overlay zo-labios active"></div>
+                <div class="zone-overlay zo-menton"></div>
+                <div class="zone-overlay zo-mandibula"></div>
+
+                <img src="{% static 'anatomia/img/rostro-estudio.jpg' %}" class="face-image" alt="Rostro estético">
+
+                <button class="hotspot hs-frente" data-zone="frente" aria-label="Frente">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Frente</span>
+                </button>
+
+                <button class="hotspot hs-ojeras" data-zone="ojeras" aria-label="Ojeras">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Ojeras</span>
+                </button>
+
+                <button class="hotspot hs-pomulos" data-zone="pomulos" aria-label="Pómulos">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Pómulos</span>
+                </button>
+
+                <button class="hotspot hs-nariz" data-zone="nariz" aria-label="Nariz">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Nariz</span>
+                </button>
+
+                <button class="hotspot hs-labios active" data-zone="labios" aria-label="Labios">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Labios</span>
+                </button>
+
+                <button class="hotspot hs-menton" data-zone="menton" aria-label="Mentón">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Mentón</span>
+                </button>
+
+                <button class="hotspot hs-mandibula" data-zone="mandibula" aria-label="Mandíbula">
+                    <span class="hotspot-dot"></span>
+                    <span class="hotspot-label">Mandíbula</span>
+                </button>
+            </div>
+        </div>
+
+        <aside class="info-card">
+            <span class="info-kicker">Zona seleccionada</span>
+            <h3 id="zoneTitle">Labios</h3>
+
+            <p id="zoneDescription">
+                Estructura central de armonización facial relacionada con volumen,
+                contorno y definición.
+            </p>
+
+            <h4>Tratamientos asociados</h4>
+            <div class="chip-row" id="zoneTreatments">
+                <span>Ácido hialurónico</span>
+                <span>Perfilado</span>
+                <span>Hidratación</span>
+            </div>
+
+            <h4>Objetivos estéticos</h4>
+            <ul id="zoneGoals">
+                <li>Definir contorno</li>
+                <li>Mejorar proyección</li>
+                <li>Corregir asimetrías</li>
+            </ul>
+
+            <h4>Puntos de atención</h4>
+            <ul id="zoneCare">
+                <li>Evaluar simetría</li>
+                <li>Respetar naturalidad</li>
+                <li>Analizar proporción superior e inferior</li>
+            </ul>
+
+            <a href="/quiz/" class="cta-side">Ir a evaluación</a>
+        </aside>
+
+    </section>
+
+    <section class="treatments-section">
+        <div class="section-heading">
+            <span class="section-kicker">Biblioteca clínica</span>
+            <h2>Biblioteca de Tratamientos</h2>
+            <p>
+                Explorá procedimientos frecuentes en medicina estética con una
+                presentación clara, visual y orientada a la educación del paciente.
+            </p>
+        </div>
+
+        <div class="treatments-grid">
+
+            <article class="treatment-card">
+                <div class="treatment-media">
+                    <img src="{% static 'anatomia/img/botox.jpg' %}" alt="Relleno de labios">
+                </div>
+                <div class="treatment-body">
+                    <span class="treatment-tag">Armonización</span>
+                    <h3>Relleno de labios</h3>
+                    <p>
+                        Tratamiento orientado a mejorar volumen, contorno e hidratación
+                        manteniendo proporciones armónicas y un resultado natural.
+                    </p>
+                    <a href="#" class="treatment-btn">Ver tratamiento</a>
+                </div>
+            </article>
+
+            <article class="treatment-card">
+                <div class="treatment-media">
+                    <img src="{% static 'anatomia/img/rino.jpg' %}" alt="Rinomodelación">
+                </div>
+                <div class="treatment-body">
+                    <span class="treatment-tag">Perfil facial</span>
+                    <h3>Rinomodelación</h3>
+                    <p>
+                        Procedimiento no quirúrgico utilizado para suavizar irregularidades,
+                        proyectar la punta nasal y equilibrar el perfil.
+                    </p>
+                    <a href="#" class="treatment-btn">Ver tratamiento</a>
+                </div>
+            </article>
+
+            <article class="treatment-card">
+                <div class="treatment-media">
+                    <img src="{% static 'anatomia/img/mandibula.jpg' %}" alt="Marcación mandibular">
+                </div>
+                <div class="treatment-body">
+                    <span class="treatment-tag">Contorno</span>
+                    <h3>Marcación mandibular</h3>
+                    <p>
+                        Técnica enfocada en definir la línea mandibular, mejorar el marco
+                        facial y aportar una estructura estética más nítida.
+                    </p>
+                    <a href="#" class="treatment-btn">Ver tratamiento</a>
+                </div>
+            </article>
+
+            <article class="treatment-card">
+                <div class="treatment-media">
+                    <img src="{% static 'anatomia/img/toxina.jpg' %}" alt="Toxina botulínica">
+                </div>
+                <div class="treatment-body">
+                    <span class="treatment-tag">Expresión</span>
+                    <h3>Toxina botulínica</h3>
+                    <p>
+                        Aplicación orientada a suavizar líneas dinámicas del tercio superior
+                        y preservar una expresión relajada y natural.
+                    </p>
+                    <a href="#" class="treatment-btn">Ver tratamiento</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="simulator-section">
+        <div class="section-heading">
+            <span class="section-kicker">Simulación avanzada</span>
+            <h2>Simulador facial</h2>
+            <p>
+                Próximamente vas a poder cargar una fotografía clínica, explorar posibles
+                cambios estéticos y visualizar una proyección facial previa de forma clara,
+                elegante y orientada a la consulta profesional.
+            </p>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="simulator-visual-card">
+                <div class="simulator-visual-top">
+                    <span class="simulator-mini-badge">Vista previa</span>
+                    <span class="simulator-mini-status">Modo demostración</span>
+                </div>
+
+                <div class="simulator-stage">
+                    <div class="simulator-glow simulator-glow-left"></div>
+                    <div class="simulator-glow simulator-glow-right"></div>
+
+                    <div class="simulator-preview simulator-preview-before">
+                        <span class="simulator-preview-tag">Antes</span>
+                        <div class="simulator-face simulator-face-base">
+                            <div class="simulator-feature simulator-feature-eye eye-left"></div>
+                            <div class="simulator-feature simulator-feature-eye eye-right"></div>
+                            <div class="simulator-feature simulator-feature-nose"></div>
+                            <div class="simulator-feature simulator-feature-lips"></div>
+                        </div>
+                    </div>
+
+                    <div class="simulator-arrow">
+                        <span>→</span>
+                    </div>
+
+                    <div class="simulator-preview simulator-preview-after">
+                        <span class="simulator-preview-tag">Simulación</span>
+                        <div class="simulator-face simulator-face-enhanced">
+                            <div class="simulator-feature simulator-feature-eye eye-left"></div>
+                            <div class="simulator-feature simulator-feature-eye eye-right"></div>
+                            <div class="simulator-feature simulator-feature-nose"></div>
+                            <div class="simulator-feature simulator-feature-lips enhanced-lips"></div>
+                            <div class="simulator-highlight highlight-lips"></div>
+                            <div class="simulator-highlight highlight-malar"></div>
+                        </div>
+                    </div>
+
+                    <div class="simulator-float float-labios">Labios</div>
+                    <div class="simulator-float float-pomulos">Pómulos</div>
+                    <div class="simulator-float float-perfil">Perfil</div>
+                </div>
+            </div>
+
+            <div class="simulator-info-card">
+                <span class="simulator-info-kicker">Experiencia futura</span>
+                <h3>Una vista clínica previa, visual y profesional</h3>
+
+                <p>
+                    Esta sección está pensada como acceso a un futuro módulo de simulación
+                    facial para armonización orofacial, evaluación estética y explicación de
+                    resultados potenciales durante la consulta.
+                </p>
+
+                <div class="simulator-points">
+                    <div class="simulator-point">
+                        <strong>Carga de fotografía</strong>
+                        <span>Ingreso de imagen frontal para análisis visual.</span>
+                    </div>
+
+                    <div class="simulator-point">
+                        <strong>Proyección estética</strong>
+                        <span>Visualización de cambios estimados en zonas tratadas.</span>
+                    </div>
+
+                    <div class="simulator-point">
+                        <strong>Comunicación profesional</strong>
+                        <span>Apoyo para explicar objetivos y resultados esperados.</span>
+                    </div>
+                </div>
+
+                <a href="#" class="simulator-btn">Probar simulación</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses-section">
+        <div class="section-heading">
+            <span class="section-kicker">Formación profesional</span>
+            <h2>Cursos</h2>
+            <p>
+                Accedé a contenidos organizados por áreas de armonización facial,
+                anatomía aplicada y práctica clínica, con una estética tipo plataforma
+                e-learning médica.
+            </p>
+        </div>
+
+        <div class="courses-grid">
+
+            <article class="course-card">
+                <div class="course-media">
+                    <img src="{% static 'anatomia/img/botox.jpg' %}" alt="Curso de armonización labial">
+                    <span class="course-badge">Curso destacado</span>
+                </div>
+
+                <div class="course-body">
+                    <h3>Armonización labial</h3>
+
+                    <div class="course-meta">
+                        <span class="course-meta-item">6 horas</span>
+                        <span class="course-meta-item">Inicial</span>
+                    </div>
+
+                    <p>
+                        Introducción clínica a análisis labial, proporciones,
+                        contorno, volumen y criterios de naturalidad en consulta.
+                    </p>
+
+                    <a href="#" class="course-btn">Ver curso</a>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <div class="course-media">
+                    <img src="{% static 'anatomia/img/rino.jpg' %}" alt="Curso de rinomodelación no quirúrgica">
+                    <span class="course-badge">Anatomía aplicada</span>
+                </div>
+
+                <div class="course-body">
+                    <h3>Rinomodelación no quirúrgica</h3>
+
+                    <div class="course-meta">
+                        <span class="course-meta-item">8 horas</span>
+                        <span class="course-meta-item">Intermedio</span>
+                    </div>
+
+                    <p>
+                        Estudio del dorso nasal, punta, perfil y criterios de
+                        evaluación estética para abordajes no quirúrgicos.
+                    </p>
+
+                    <a href="#" class="course-btn">Ver curso</a>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <div class="course-media">
+                    <img src="{% static 'anatomia/img/mandibula.jpg' %}" alt="Curso de contorno mandibular">
+                    <span class="course-badge">Perfil facial</span>
+                </div>
+
+                <div class="course-body">
+                    <h3>Contorno mandibular y mentón</h3>
+
+                    <div class="course-meta">
+                        <span class="course-meta-item">10 horas</span>
+                        <span class="course-meta-item">Avanzado</span>
+                    </div>
+
+                    <p>
+                        Evaluación del tercio inferior, proyección mentoniana,
+                        línea mandibular y balance estructural del rostro.
+                    </p>
+
+                    <a href="#" class="course-btn">Ver curso</a>
+                </div>
+            </article>
+
+            <article class="course-card">
+                <div class="course-media">
+                    <img src="{% static 'anatomia/img/toxina.jpg' %}" alt="Curso de toxina botulínica facial">
+                    <span class="course-badge">Práctica clínica</span>
+                </div>
+
+                <div class="course-body">
+                    <h3>Toxina botulínica en tercio superior</h3>
+
+                    <div class="course-meta">
+                        <span class="course-meta-item">7 horas</span>
+                        <span class="course-meta-item">Intermedio</span>
+                    </div>
+
+                    <p>
+                        Revisión de frente, glabela y región periocular con foco
+                        en líneas dinámicas, equilibrio muscular y naturalidad.
+                    </p>
+
+                    <a href="#" class="course-btn">Ver curso</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+const zoneData = {
+    labios: {
+        title: "Labios",
+        description: "Estructura central de armonización facial relacionada con volumen, contorno y definición.",
+        treatments: ["Ácido hialurónico", "Perfilado", "Hidratación"],
+        goals: ["Definir contorno", "Mejorar proyección", "Corregir asimetrías"],
+        care: ["Evaluar simetría", "Respetar naturalidad", "Analizar proporción superior e inferior"]
+    },
+    pomulos: {
+        title: "Pómulos",
+        description: "Zona clave para sostén facial y realce del tercio medio del rostro.",
+        treatments: ["Voluminización", "Proyección malar", "Sostén facial"],
+        goals: ["Dar soporte", "Realzar contorno", "Rejuvenecer tercio medio"],
+        care: ["Evitar exceso de volumen", "Respetar estructura ósea", "Mantener armonía lateral"]
+    },
+    nariz: {
+        title: "Nariz",
+        description: "Unidad estética central vinculada con perfil, dorso y equilibrio global del rostro.",
+        treatments: ["Rinomodelación", "Proyección de punta", "Camuflaje de dorso"],
+        goals: ["Mejorar perfil", "Corregir irregularidades", "Equilibrar eje nasal"],
+        care: ["Zona de alto cuidado vascular", "Evaluar dorso y punta", "No sobrecorregir"]
+    },
+    menton: {
+        title: "Mentón",
+        description: "Área decisiva para proyección del tercio inferior y balance del perfil.",
+        treatments: ["Proyección mentoniana", "Alargamiento", "Corrección de retrusión"],
+        goals: ["Definir perfil", "Mejorar proporción", "Aumentar proyección"],
+        care: ["Analizar relación con labios y nariz", "Evitar sobreproyección", "Mantener transición natural"]
+    },
+    mandibula: {
+        title: "Mandíbula",
+        description: "Línea de contorno que aporta definición, estructura y marco facial.",
+        treatments: ["Marcación mandibular", "Contorno facial", "Definición angular"],
+        goals: ["Resaltar línea mandibular", "Crear mayor definición", "Armonizar el marco facial"],
+        care: ["Evaluar ángulo mandibular", "Respetar anatomía", "Considerar diferencias faciales"]
+    },
+    ojeras: {
+        title: "Ojeras",
+        description: "Región delicada vinculada al aspecto cansado y la transición palpebromalar.",
+        treatments: ["Relleno de ojeras", "Mejora del surco", "Soporte del tercio medio"],
+        goals: ["Suavizar hundimiento", "Mejorar transición", "Reducir aspecto cansado"],
+        care: ["Zona fina y delicada", "Analizar edema", "No sobrecorregir volumen"]
+    },
+    frente: {
+        title: "Frente",
+        description: "Región superior vinculada con líneas de expresión y armonía del tercio superior.",
+        treatments: ["Toxina botulínica", "Suavizado frontal", "Balance muscular"],
+        goals: ["Reducir líneas", "Mantener expresión natural", "Armonizar tercio superior"],
+        care: ["Valorar dinámica muscular", "Evitar caída de cejas", "Preservar movilidad adecuada"]
+    }
+};
+
+const titleEl = document.getElementById("zoneTitle");
+const descriptionEl = document.getElementById("zoneDescription");
+const treatmentsEl = document.getElementById("zoneTreatments");
+const goalsEl = document.getElementById("zoneGoals");
+const careEl = document.getElementById("zoneCare");
+
+const tabs = document.querySelectorAll(".zone-tab");
+const hotspots = document.querySelectorAll(".hotspot");
+const overlays = document.querySelectorAll(".zone-overlay");
+
+function renderZone(zoneKey) {
+    const zone = zoneData[zoneKey];
+    if (!zone) return;
+
+    titleEl.textContent = zone.title;
+    descriptionEl.textContent = zone.description;
+    treatmentsEl.innerHTML = zone.treatments.map(item => `<span>${item}</span>`).join("");
+    goalsEl.innerHTML = zone.goals.map(item => `<li>${item}</li>`).join("");
+    careEl.innerHTML = zone.care.map(item => `<li>${item}</li>`).join("");
+
+    tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.zone === zoneKey));
+    hotspots.forEach(hotspot => hotspot.classList.toggle("active", hotspot.dataset.zone === zoneKey));
+    overlays.forEach(overlay => overlay.classList.toggle("active", overlay.classList.contains(`zo-${zoneKey}`)));
+}
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => renderZone(tab.dataset.zone));
+});
+
+hotspots.forEach(hotspot => {
+    hotspot.addEventListener("click", () => renderZone(hotspot.dataset.zone));
+
+    hotspot.addEventListener("mouseenter", () => {
+        overlays.forEach(overlay => {
+            overlay.classList.toggle("active", overlay.classList.contains(`zo-${hotspot.dataset.zone}`));
+        });
+    });
+
+    hotspot.addEventListener("mouseleave", () => {
+        const activeZone = document.querySelector(".hotspot.active")?.dataset.zone || "labios";
+        overlays.forEach(overlay => {
+            overlay.classList.toggle("active", overlay.classList.contains(`zo-${activeZone}`));
+        });
+    });
+});
+
+renderZone("labios");
+</script>
+
+</body>
+</html>
